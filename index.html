@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111827">
+<title>RAVI TAXI SULTANPUR</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--ink:#111827;--gold:#fbbf24;--muted:#64748b;--paper:#f8fafc}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
+header{background:linear-gradient(135deg,#111827,#273449);color:white;padding:26px 20px 30px;border-radius:0 0 26px 26px}
+.wrap{max-width:680px;margin:auto;padding:0 16px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:54px;height:54px;border-radius:16px;background:var(--gold);display:grid;place-items:center;font-size:28px}
+h1{font-size:22px;margin:0;letter-spacing:.3px}header p{color:#cbd5e1;margin:6px 0 0}
+main{padding:18px 0 34px}.card{background:white;border:1px solid #e2e8f0;border-radius:20px;padding:18px;margin:0 0 15px;box-shadow:0 5px 18px #0f172a0a}
+h2{font-size:18px;margin:0 0 14px}.route{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;background:#fffbeb;border:1px solid #fde68a;border-radius:15px;padding:14px;text-align:center}
+.route strong{display:block;font-size:15px}.route small{color:var(--muted)}
+label{display:block;font-size:14px;font-weight:650;margin:12px 0 6px}
+input,select{width:100%;padding:13px 12px;border:1px solid #cbd5e1;border-radius:12px;font:inherit;background:white;color:var(--ink)}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:10px}.type{border:1.5px solid #cbd5e1;border-radius:14px;padding:13px;cursor:pointer}.type input{width:auto;margin:0 6px 0 0}.type b{display:block;margin-top:7px}.type span{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{border:0;border-radius:13px;padding:15px 18px;font:inherit;font-weight:750;cursor:pointer}
+.primary{width:100%;background:#16a34a;color:white;margin-top:16px}.secondary{background:#111827;color:white;width:100%;margin-top:10px}
+.note{font-size:12px;color:var(--muted);line-height:1.5}.contact{display:flex;align-items:center;justify-content:space-between;gap:12px}.contact strong{font-size:18px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:6px 0 24px}
+@media(max-width:420px){.grid{grid-template-columns:1fr}.types{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="brand"><div class="logo">🚕</div><div><h1>RAVI TAXI SULTANPUR</h1><p>सुल्तानपुर ↔ लखनऊ • Ertiga टैक्सी</p></div></div>
+</div></header>
+<main class="wrap">
+ <section class="card">
+  <h2>अपना सफर बुक करें</h2>
+  <div class="route"><div><small>FROM</small><strong>सुल्तानपुर</strong></div><div>⇄</div><div><small>TO</small><strong>लखनऊ</strong></div></div>
+  <p class="note">दोनों दिशाओं में बुकिंग उपलब्ध — सुल्तानपुर से लखनऊ और लखनऊ से सुल्तानपुर।</p>
+ </section>
+ <form class="card" id="booking">
+  <h2>बुकिंग की जानकारी</h2>
+  <label>यात्रा की दिशा</label>
+  <select id="direction"><option>सुल्तानपुर से लखनऊ</option><option>लखनऊ से सुल्तानपुर</option></select>
+  <label>बुकिंग का प्रकार</label>
+  <div class="types">
+   <label class="type"><input type="radio" name="kind" value="शेयरिंग सीट" checked><b>शेयरिंग सीट</b><span>एक या अधिक सीटें</span></label>
+   <label class="type"><input type="radio" name="kind" value="फुल गाड़ी"><b>फुल गाड़ी</b><span>पूरी Ertiga बुक करें</span></label>
+  </div>
+  <div class="grid">
+   <div><label for="seats">सीटों की संख्या</label><select id="seats"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+   <div><label for="date">यात्रा की तारीख</label><input id="date" type="date" required></div>
+  </div>
+  <label for="name">यात्री का नाम</label><input id="name" placeholder="अपना नाम लिखें" required>
+  <label for="phone">मोबाइल नंबर</label><input id="phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर" required>
+  <label for="pickup">पिकअप स्थान / पता</label><input id="pickup" placeholder="जैसे बस स्टेशन, सुल्तानपुर" required>
+  <label for="drop">ड्रॉप स्थान / पता</label><input id="drop" placeholder="जैसे चारबाग, लखनऊ">
+  <label for="message">अतिरिक्त जानकारी (वैकल्पिक)</label><input id="message" placeholder="सामान, समय आदि">
+  <button class="primary" type="submit">WhatsApp पर बुकिंग भेजें</button>
+  <p class="note">बटन दबाने पर WhatsApp खुलेगा और आपकी बुकिंग का संदेश तैयार होगा। बुकिंग तभी पक्की होगी जब टैक्सी ऑपरेटर पुष्टि करेगा।</p>
+ </form>
+ <section class="card contact"><div><small>सीधे संपर्क करें</small><br><strong>9236611602</strong></div><button class="secondary" style="width:auto;margin:0" onclick="window.open('https://wa.me/919236611602','_blank')">WhatsApp</button></section>
+</main>
+<footer>RAVI TAXI SULTANPUR • Ertiga • सुरक्षित सफर</footer>
+<script>
+document.getElementById('booking').addEventListener('submit',function(e){
+ e.preventDefault();
+ const v=id=>document.getElementById(id).value.trim();
+ const kind=document.querySelector('input[name="kind"]:checked').value;
+ const seats=kind==='फुल गाड़ी'?'पूरी गाड़ी':v('seats')+' सीट';
+ const msg=`🚕 *RAVI TAXI SULTANPUR - नई बुकिंग*%0A`+
+ `यात्रा: ${encodeURIComponent(v('direction'))}%0A`+
+ `बुकिंग: ${encodeURIComponent(kind)}%0A`+
+ `सीट/गाड़ी: ${encodeURIComponent(seats)}%0A`+
+ `तारीख: ${encodeURIComponent(v('date'))}%0A`+
+ `नाम: ${encodeURIComponent(v('name'))}%0A`+
+ `मोबाइल: ${encodeURIComponent(v('phone'))}%0A`+
+ `पिकअप: ${encodeURIComponent(v('pickup'))}%0A`+
+ `ड्रॉप: ${encodeURIComponent(v('drop')||'बताया जाना है')}%0A`+
+ `अन्य जानकारी: ${encodeURIComponent(v('message')||'नहीं')}`;
+ window.open('https://wa.me/919236611602?text='+msg,'_blank');
+});
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
